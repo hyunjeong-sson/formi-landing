@@ -1,0 +1,222 @@
+/* ============================================================
+   포미서비스 - Custom Styles
+   ============================================================ */
+
+/* ----- CSS Variables ----- */
+:root {
+  --primary-dark: #1243A6;
+  --primary:      #1D64F2;
+  --dark:         #011C40;
+  --light:        #F2EED8;
+  --accent:       #F24822;
+}
+
+/* ----- Base ----- */
+html {
+  scroll-behavior: smooth;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ----- Scrollbar (Webkit) ----- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--light); }
+::-webkit-scrollbar-thumb { background: var(--primary-dark); border-radius: 3px; }
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+#navbar {
+  background: transparent;
+}
+
+#navbar.scrolled {
+  background: rgba(242, 238, 216, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 24px rgba(1, 28, 64, 0.08);
+}
+
+#navbar.scrolled .nav-link {
+  color: var(--dark);
+}
+
+#navbar.scrolled .nav-logo-text {
+  color: var(--dark);
+}
+
+/* When navbar is at the top (over hero) */
+#navbar:not(.scrolled) .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+#navbar:not(.scrolled) .nav-logo-text {
+  color: #fff;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+
+/* Dot grid background */
+.hero-grid {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Text gradient */
+.text-gradient {
+  background: linear-gradient(135deg, #1D64F2 0%, #F24822 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   FADE-IN (hero elements, initial page load)
+   ============================================================ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeInUp 0.7s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   SCROLL ANIMATIONS (Intersection Observer)
+   ============================================================ */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger via animation-delay on individual elements */
+
+/* ============================================================
+   CARDS - hover depth shadow
+   ============================================================ */
+.service-card {
+  will-change: transform;
+}
+
+.feature-card {
+  will-change: transform;
+}
+
+.testimonial-card {
+  will-change: transform;
+}
+
+.pricing-card {
+  will-change: transform;
+}
+
+/* ============================================================
+   PROCESS STEP connector (decorative arrows on sm)
+   ============================================================ */
+@media (max-width: 1023px) {
+  .process-step + .process-step::before {
+    display: none;
+  }
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+#consultation-modal {
+  /* toggled between hidden / flex via JS */
+}
+
+#consultation-modal.open {
+  display: flex !important;
+}
+
+.modal-panel {
+  animation: modalIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Form input focus ring */
+.form-input:focus {
+  border-color: var(--primary-dark);
+  box-shadow: 0 0 0 3px rgba(18, 67, 166, 0.12);
+}
+
+.form-input.error {
+  border-color: var(--accent);
+}
+
+/* ============================================================
+   BUTTONS micro-interaction
+   ============================================================ */
+.btn-cta {
+  box-shadow: 0 8px 32px rgba(242, 72, 34, 0.35);
+}
+
+.btn-cta:hover {
+  box-shadow: 0 12px 40px rgba(242, 72, 34, 0.45);
+}
+
+/* ============================================================
+   SECTION transitions
+   ============================================================ */
+section {
+  position: relative;
+}
+
+/* ============================================================
+   RESPONSIVE tweaks
+   ============================================================ */
+@media (max-width: 640px) {
+  h1 { font-size: clamp(2rem, 8vw, 3.5rem); }
+  h2 { font-size: clamp(1.75rem, 6vw, 2.5rem); }
+
+  .modal-panel {
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+  }
+}
+
+/* ============================================================
+   UTILITY: body no-scroll when modal open
+   ============================================================ */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* ============================================================
+   COUNTER number animation
+   ============================================================ */
+.counter {
+  display: inline-block;
+}
